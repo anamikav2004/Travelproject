@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>LOGIN NOW</h1>
+    <form action="{% url 'login' %}" method="POST">
+        {% csrf_token %}
+        USERNAME: <input type="text" name="username" placeholder="enter username">
+        PASSWORD: <input type="password" name="password" placeholder="enter password">
+        <input type="submit" value="Login">
+
+
+    </form>
+    {% for msg in messsages %}
+        <p style="color: rgb(247, 239, 3);">{{ msg }}</p>
+    {% endfor %}
+</body>
+</html>
